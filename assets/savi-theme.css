@@ -1,0 +1,53 @@
+/* Savi pages only; SM Labs retains its own palette. */
+:root[data-savi-theme="light"] {
+  color-scheme:light;
+  --bg:#f8fafa; --surface:#fff; --text:#151d1c; --muted:#566462;
+  --accent:#007d76; --line:rgba(0,107,101,.18);
+  --cta-primary-bg:#007d76; --cta-primary-text:#fff; --cta-primary-hover:#006b65; --cta-focus:#007d76;
+}
+:root[data-savi-theme="dark"] {
+  color-scheme:dark;
+  --bg:#0d1515; --surface:#142020; --text:#e8efed; --muted:#a7b4b1;
+  --accent:#62d9cd; --line:rgba(174,230,216,.15);
+}
+.savi-theme-toggle {
+  display:grid; place-items:center; flex:none; width:48px; height:48px;
+  padding:0; border:1px solid var(--line); border-radius:14px;
+  background:transparent; color:var(--text); font:inherit; font-size:1.4rem; cursor:pointer;
+}
+.savi-theme-toggle:hover { background:var(--line); }
+.savi-theme-toggle:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.savi-theme-gallery {
+  display:inline-flex; justify-content:center; gap:9px; width:auto; min-height:48px;
+  padding:0 16px; margin-top:18px; font-size:.9rem; font-weight:700;
+}
+.savi-theme-icon { font-size:1.4rem; line-height:1; }
+:root[data-savi-theme="light"] .back,
+:root[data-savi-theme="light"] .note,
+:root[data-savi-theme="light"] footer,
+:root[data-savi-theme="light"] footer a,
+:root[data-savi-theme="light"] .trust-links { color:var(--muted); }
+:root[data-savi-theme="light"] .availability {
+  color:#006b65; border-color:#b6ded6; background:#e5f5f2;
+}
+:root[data-savi-theme="light"] .intro-actions .cta {
+  --cta-primary-bg:#007d76; --cta-primary-text:#fff; --cta-primary-hover:#006b65; --cta-focus:#007d76;
+}
+:root[data-savi-theme="light"] .icon,
+:root[data-savi-theme="light"] .trust-icon { background:#e5f5f2; border-color:#b6ded6; }
+:root[data-savi-theme="light"] .trust-panel,
+:root[data-savi-theme="light"] .final-panel {
+  background:#e5f5f2; border-color:#b6ded6;
+}
+:root[data-savi-theme="light"] .trust-benefit { background:#fff; }
+:root[data-savi-theme="light"] .gallery-arrow { background:#e5f5f2; border-color:#9bcac1; }
+:root[data-savi-theme="light"] .gallery-pause { color:var(--text); }
+:root[data-savi-theme="light"] .gallery-pause:hover,
+:root[data-savi-theme="light"] .gallery-arrow:not(:disabled):hover { background:#cae9e2; }
+/* The enlarged view keeps a dark backdrop in both themes. */
+:root[data-savi-theme="light"] .gallery-close,
+:root[data-savi-theme="light"] .gallery-dialog-arrow { color:#e8efed; }
+@media (max-width:400px) {
+  .nav-actions { gap:6px; }
+  .nav-actions .savi-theme-toggle { width:44px; height:44px; }
+}

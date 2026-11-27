@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" class=""><head><base href="/savi/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091414">
+  <meta name="description" content="Meet Savi: Status Saver for Android. Save and organize photos and videos from WhatsApp and WhatsApp Business statuses on your device.">
+  <title>Savi: Status Saver for Android | SM Labs</title>
+  <link rel="canonical" href="https://smlabsapps.github.io/savi/">
+  <link rel="alternate" hreflang="es" href="https://smlabsapps.github.io/es/savi/">
+  <link rel="alternate" hreflang="en" href="https://smlabsapps.github.io/savi/">
+  <link rel="alternate" hreflang="x-default" href="https://smlabsapps.github.io/savi/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="SM Labs">
+  <meta property="og:url" content="https://smlabsapps.github.io/savi/">
+  <meta property="og:title" content="Savi: Status Saver for Android | SM Labs">
+  <meta property="og:description" content="Save and organize photos and videos from WhatsApp and WhatsApp Business statuses on your device.">
+  <meta property="og:image" content="https://smlabsapps.github.io/assets/savi-share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Savi: Status Saver app icon.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Savi: Status Saver for Android | SM Labs">
+  <meta name="twitter:description" content="Save and organize photos and videos from WhatsApp and WhatsApp Business statuses on your device.">
+  <meta name="twitter:image" content="https://smlabsapps.github.io/assets/savi-share.png">
+  <meta name="twitter:image:alt" content="Savi: Status Saver app icon.">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <script src="../assets/navigation.js" defer=""></script>
+  <script src="../assets/i18n.js" defer=""></script>
+  <style>
+    :root { color-scheme:dark; --bg:#091414; --surface:#102323; --text:#e5f3ef; --muted:#b5cbc5; --accent:#62d9cd; --line:rgba(174,230,216,.13); --cta-primary-bg:#62d9cd; --cta-primary-text:#063633; --cta-primary-hover:#85e9de; --cta-focus:#62d9cd; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+    .back { color:#b8cfca; font-size:.9rem; }
+    .back:hover { color:var(--accent); }
+    .hero { position:relative; overflow:hidden; padding:clamp(65px,9vw,110px) 0 75px; }
+    .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:45px; }
+    .intro { animation:appear .7s both; }
+    .tag { display:inline-flex; color:var(--accent); font-size:.76rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { margin:18px 0 20px; font-size:clamp(3rem,6.5vw,5.5rem); line-height:1; letter-spacing:-.065em; }
+    h1 span { color:var(--accent); }
+    .lead { max-width:500px; color:var(--muted); font-size:clamp(1rem,1.7vw,1.16rem); }
+    .availability { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; margin-top:14px; color:#c6e7df; border:1px solid #2d5d55; border-radius:14px; background:#12302d; font-weight:650; font-size:.88rem; }
+    .availability svg { width:19px; color:var(--accent); }
+    .art { min-height:350px; display:grid; place-items:center; position:relative; animation:appear .8s .12s both; }
+    .orb { width:min(330px,80%); aspect-ratio:1; display:grid; place-items:center; border-radius:50%; background:#124a43; border:1px solid rgba(128,221,203,.16); }
+    .mascot { width:78%; animation:float 5s ease-in-out infinite; }
+    .eyes { transform-box:fill-box; transform-origin:center; animation:blink 6s ease-in-out infinite; }
+    .bubble { position:absolute; width:62px; height:62px; display:grid; place-items:center; border-radius:20px; color:#a7e8dc; background:#163a36; border:1px solid #2d5550; box-shadow:0 14px 36px #0004; }
+    .bubble svg { width:27px; height:27px; }
+    .bubble.right svg { width:38px; height:38px; }
+    .bubble.left { left:5%; top:50px; transform:rotate(-12deg); animation:bubble-left 6s ease-in-out infinite; }
+    .bubble.right { right:5%; bottom:54px; transform:rotate(10deg); animation:bubble-right 6.5s ease-in-out infinite; }
+    .bubble.small { width:50px; height:50px; border-radius:17px; }
+    .bubble.small svg { width:23px; height:23px; }
+    .bubble.video { right:6%; top:45px; transform:rotate(10deg); animation:bubble-right 7s ease-in-out infinite; }
+    .bubble.share { left:6%; bottom:45px; transform:rotate(-12deg); animation:bubble-left 7.5s ease-in-out infinite; }
+    .bubble.repost { left:44%; bottom:0; transform:rotate(10deg); animation:bubble-right 8s ease-in-out infinite; }
+    .bubble.favorite { left:44%; top:0; transform:rotate(-12deg); animation:bubble-left 7s ease-in-out infinite; }
+    .favorite-heart { transform-box:fill-box; transform-origin:center; animation:heart-pulse 4s ease-in-out infinite; }
+    .demo-ring { opacity:0; stroke-dasharray:63; stroke-dashoffset:63; animation:demo-ring 8s ease-in-out infinite; }
+    .demo-arrow { animation:demo-arrow 8s ease-in-out infinite; }
+    .demo-check { opacity:0; transform-box:fill-box; transform-origin:center; animation:demo-check 8s ease-in-out infinite; }
+    .features { padding:28px 0 80px; }
+    .features h2 { margin:12px 0 28px; font-size:clamp(2rem,3.6vw,3rem); letter-spacing:-.05em; line-height:1.12; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { min-height:220px; padding:26px; background:var(--surface); border:1px solid var(--line); border-radius:24px; }
+    .icon { width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:#1a4741; color:var(--accent); margin-bottom:25px; }
+    .icon svg { width:23px; height:23px; }
+    .card h3 { font-size:1.1rem; margin-bottom:8px; letter-spacing:-.02em; }
+    .card p { color:var(--muted); font-size:.92rem; margin:0; }
+    .note { margin:26px 0 0; color:#8ba69e; font-size:.83rem; }
+    footer { color:#829e96; font-size:.85rem; }
+    footer a { color:#b7d3cb; }
+    @keyframes appear { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+    @keyframes blink { 0%,72%,76%,100% { transform:scaleY(1); } 74% { transform:scaleY(.12); } }
+    @keyframes bubble-left { 0%,100% { transform:translateY(0) rotate(-12deg); } 50% { transform:translateY(-6px) rotate(-9deg); } }
+    @keyframes bubble-right { 0%,100% { transform:translateY(0) rotate(10deg); } 50% { transform:translateY(-6px) rotate(7deg); } }
+    @keyframes heart-pulse { 0%,76%,100% { transform:scale(1); } 84% { transform:scale(1.13); } 91% { transform:scale(1); } }
+    @keyframes demo-ring { 0%,8% { opacity:0; stroke-dashoffset:63; } 12% { opacity:.8; } 48%,62% { opacity:.8; stroke-dashoffset:0; } 70%,100% { opacity:0; stroke-dashoffset:0; } }
+    @keyframes demo-arrow { 0%,38% { opacity:1; transform:translateY(0); } 50%,82% { opacity:0; transform:translateY(2px); } 90%,100% { opacity:1; transform:translateY(0); } }
+    @keyframes demo-check { 0%,42% { opacity:0; transform:scale(.75); } 55%,78% { opacity:1; transform:scale(1); } 86%,100% { opacity:0; transform:scale(.75); } }
+    @media (max-width:720px) {
+      .hero { padding:42px 0 24px; }
+      .hero-grid { grid-template-columns:1fr; gap:12px; }
+      .intro { text-align:center; }
+      .intro h1 { margin:16px auto; max-width:12ch; font-size:clamp(2.6rem,10vw,3.6rem); line-height:1.08; text-wrap:balance; }
+    .intro h1 span { display:block; white-space:nowrap; }
+      .intro .lead { margin:0 auto; max-width:35rem; text-wrap:pretty; }
+      .availability { justify-content:center; min-height:48px; max-width:100%; margin-top:22px; }
+      .art { min-height:205px; }
+      .orb { width:190px; }
+      .bubble { width:54px; height:54px; border-radius:18px; }
+      .bubble.left { top:10px; left:3%; }
+      .bubble.right { bottom:12px; right:3%; }
+      .bubble.small { width:44px; height:44px; border-radius:15px; }
+      .bubble.video { top:8px; right:4%; }
+      .bubble.share { bottom:10px; left:4%; }
+      .bubble.repost { bottom:-4px; left:calc(50% - 22px); }
+      .bubble.favorite { top:-5px; left:calc(50% - 22px); }
+      .cards { grid-template-columns:1fr; }
+      .card { min-height:0; padding:22px; }
+      .card .icon { margin-bottom:16px; }
+      .features { padding:20px 0 56px; }
+      .features .wrap > .tag { display:flex; justify-content:center; }
+      .features h2 { margin:12px auto 24px; text-align:center; font-size:clamp(1.85rem,7vw,2.3rem); text-wrap:balance; }
+      .features h2 br { display:none; }
+      .note { margin-top:22px; }
+      .back:active { opacity:.72; }
+    }
+    /* Product layout starts with the smallest screens. */
+    .intro h1 { margin-bottom:12px; font-size:clamp(1.15rem,2vw,1.35rem); line-height:1.3; letter-spacing:-.02em; font-weight:700; color:var(--text); }
+    .intro h1 span { color:inherit; }
+    .hero-title { margin:0 0 18px; color:var(--accent); font-size:clamp(2.35rem,8vw,4.4rem); line-height:1.08; letter-spacing:-.055em; text-wrap:balance; }
+    .intro .lead { max-width:35rem; }
+    .intro-actions { display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:24px; }
+    .intro-actions .availability { margin:0; }
+    .intro-actions .cta { --cta-primary-bg:#62d9cd; --cta-primary-text:#063633; --cta-primary-hover:#85e9de; --cta-focus:#62d9cd; }
+    .art { overflow:visible; min-height:530px; padding:16px 0; }
+    .art[hidden], .gallery[hidden] { display:none; }
+    .hero-grid.no-captures { grid-template-columns:1fr; }
+    .hero-grid.no-captures .intro { max-width:680px; margin-inline:auto; text-align:center; }
+    .hero-grid.no-captures .intro .lead { margin-inline:auto; }
+    .hero-grid.no-captures .intro-actions { justify-content:center; }
+    .phone { position:relative; display:block; aspect-ratio:9 / 19; padding:4px; border:1px solid #5a746e; border-radius:30px; background:#162724; box-shadow:0 12px 32px #0003; }
+    .phone-screen { display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; position:relative; width:100%; height:100%; overflow:hidden; border-radius:25px; background:#0b1a19; }
+    .phone-screen img { width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; }
+    .phone-screen img[hidden] { display:none; }
+    .phone-placeholder { display:grid; justify-items:center; gap:8px; padding:18px; color:#a4bab4; text-align:center; font-size:.8rem; line-height:1.4; }
+    .phone-placeholder strong { color:#d0e4dd; font-size:.9rem; }
+    .phone-placeholder[hidden] { display:none; }
+    .phone-camera { position:absolute; z-index:2; top:12px; left:50%; width:7px; height:7px; border-radius:50%; background:#243b38; transform:translateX(-50%); }
+    .hero-phone { z-index:1; width:min(238px,75%); }
+    .hero-phone .phone-screen img { position:absolute; inset:0; opacity:0; transition:opacity .65s ease; }
+    .hero-phone .phone-screen img.is-active { opacity:1; }
+    .orb { position:absolute; z-index:2; width:72px; right:0; top:44%; bottom:auto; }
+    .bubble { z-index:2; opacity:.78; }
+    .bubble svg { width:24px; height:24px; }
+    .bubble.right svg { width:33px; height:33px; }
+    .bubble.left { left:0; top:8%; bottom:auto; }
+    .bubble.favorite { left:0; top:33%; bottom:auto; }
+    .bubble.share { left:0; top:65%; bottom:auto; }
+    .bubble.video { right:0; top:8%; bottom:auto; }
+    .bubble.right { right:0; top:32%; bottom:auto; }
+    .bubble.repost { left:auto; right:0; top:67%; bottom:auto; }
+    .orb { top:auto; right:0; bottom:3%; }
+    .section-intro { max-width:35rem; margin:0 auto 24px; text-align:center; }
+    .section-intro h2 { margin:10px 0 12px; font-size:clamp(1.85rem,6.5vw,2.8rem); line-height:1.12; letter-spacing:-.05em; text-wrap:balance; }
+    .section-intro p { color:var(--muted); margin:0; }
+    .features { padding:20px 0 52px; }
+    .cards { display:grid; grid-template-columns:1fr; gap:12px; }
+    .card { min-height:0; padding:18px; border-radius:20px; }
+    .card .icon { width:40px; height:40px; margin-bottom:14px; }
+    .card h3 { margin:0 0 7px; font-size:1rem; line-height:1.25; }
+    .card p { font-size:.875rem; line-height:1.5; }
+    .gallery { padding:20px 0 52px; }
+    .gallery-track { display:grid; grid-auto-flow:column; grid-auto-columns:70%; gap:16px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; -ms-overflow-style:none; padding:8px 0 16px; }
+    .gallery-track::-webkit-scrollbar { display:none; }
+    .gallery-item { min-width:0; scroll-snap-align:start; text-align:center; }
+    .gallery-phone { width:100%; margin:0; font:inherit; color:inherit; cursor:pointer; transition:transform .18s ease,border-color .18s ease; }
+    .gallery-phone:disabled { opacity:1; cursor:default; }
+    .gallery-phone:focus-visible, .gallery-close:focus-visible, .gallery-indicator:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .gallery-phone:not(:disabled):active { transform:scale(.98); }
+    .gallery-caption { display:block; margin-top:12px; color:var(--text); font-size:.9rem; font-weight:700; }
+    .gallery-theme { display:block; color:var(--muted); font-size:.8rem; }
+    .gallery-indicators { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0; }
+    .gallery-indicator { width:44px; height:44px; display:grid; place-items:center; border:0; background:transparent; color:#74958e; cursor:pointer; }
+    .gallery-indicator::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; transition:width .2s ease,background .2s ease; }
+    .gallery-indicator[aria-current="true"] { color:var(--accent); }
+    .gallery-indicator[aria-current="true"]::before { width:18px; border-radius:6px; }
+    .gallery-indicators[hidden], .gallery-controls[hidden] { display:none; }
+    .gallery-controls { display:flex; align-items:center; justify-content:center; gap:12px; }
+    .gallery-arrow { display:none; width:48px; height:48px; border:1px solid #35665f; border-radius:15px; background:#12302d; color:var(--text); font:inherit; font-size:1.3rem; cursor:pointer; }
+    .gallery-arrow:disabled { opacity:.4; cursor:default; }
+    .gallery-arrow:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .gallery-arrow:not(:disabled):active { transform:scale(.96); }
+    @media (hover:hover) { .gallery-arrow:not(:disabled):hover { background:#1a4741; } }
+    .gallery-hint { margin:4px 0 0; color:var(--muted); font-size:.85rem; text-align:center; }
+    .gallery-playback { display:flex; justify-content:center; margin-top:4px; }
+    .gallery-pause { min-height:44px; padding:8px 14px; border:0; border-radius:12px; background:transparent; color:#c6ded8; font:inherit; font-size:.85rem; cursor:pointer; }
+    .gallery-pause:hover { background:#1a4741; }
+    .gallery-pause:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    .gallery-pause[hidden] { display:none; }
+    .gallery-dialog { width:min(100vw - 24px,520px); max-width:none; height:calc(100dvh - 24px); max-height:none; overflow:hidden; padding:0; border:0; background:transparent; color:var(--text); }
+    .gallery-dialog::backdrop { background:rgba(2,10,9,.94); }
+    .gallery-dialog-inner { position:relative; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; min-height:0; }
+    .gallery-dialog img { display:block; flex:1 1 0; min-height:0; width:auto; max-width:100%; max-height:100%; object-fit:contain; border-radius:12px; }
+    .gallery-dialog-caption { flex:none; margin:0; color:#c6ded8; font-size:.9rem; text-align:center; }
+    .gallery-close { flex:none; align-self:flex-end; display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid #496b64; border-radius:50%; background:#122a27; color:var(--text); font:inherit; font-size:1.7rem; line-height:1; cursor:pointer; }
+    .gallery-dialog-arrow { position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid #668d84; border-radius:50%; background:rgba(10,31,28,.9); color:var(--text); font:inherit; font-size:1.3rem; cursor:pointer; }
+    .gallery-dialog-arrow[hidden] { display:none; }
+    .gallery-dialog-arrow:disabled { opacity:.35; cursor:default; }
+    .gallery-dialog-arrow:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .gallery-dialog-previous { left:4px; }
+    .gallery-dialog-next { right:4px; }
+    @media (hover:hover) { .gallery-close:hover, .gallery-dialog-arrow:not(:disabled):hover { background:#1a4741; } }
+    .trust { padding:0 0 64px; }
+    .trust-panel { padding:28px 22px; border:1px solid var(--line); border-radius:26px; background:linear-gradient(145deg,#14312e,#102323 65%); }
+    .trust-heading { display:flex; align-items:center; gap:18px; margin-bottom:24px; }
+    .trust-icon { flex:none; display:grid; place-items:center; width:72px; height:72px; border:1px solid #437970; border-radius:23px; background:#1a4741; color:var(--accent); box-shadow:0 12px 30px #0002; }
+    .trust-icon svg { width:40px; height:40px; }
+    .trust-panel h2 { margin:0; font-size:clamp(1.7rem,5.5vw,2.7rem); line-height:1.1; letter-spacing:-.04em; text-wrap:balance; }
+    .trust-benefits { display:grid; gap:10px; }
+    .trust-benefit { display:flex; align-items:center; gap:12px; min-height:62px; padding:12px 14px; border:1px solid var(--line); border-radius:16px; background:#0b1d1c99; font-weight:700; line-height:1.3; }
+    .trust-benefit svg { width:23px; height:23px; flex:none; color:var(--accent); }
+    .trust-details { margin:20px 0 0; color:var(--muted); font-size:.875rem; line-height:1.55; }
+    .trust-links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:15px; color:#c6ded8; font-size:.85rem; }
+    .trust-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+    .final-cta { text-align:center; padding:0 0 72px; }
+    .final-panel { padding:32px 22px 36px; border:1px solid #28564f; border-radius:28px; background:radial-gradient(ellipse at 50% 0,#19574f 0,#102b28 45%,#102323 100%); }
+    .final-mascot { width:130px; margin:0 auto 12px; display:grid; place-items:center; border-radius:50%; background:#124a43; }
+    .final-mascot .mascot { width:100%; }
+    .final-cta h2 { margin:0 auto 12px; font-size:clamp(1.8rem,5.5vw,2.8rem); line-height:1.15; letter-spacing:-.04em; text-wrap:balance; }
+    .final-cta p { max-width:32rem; margin:0 auto 20px; color:var(--muted); }
+    .final-cta .availability { margin:0; min-height:52px; padding:12px 20px; border-color:#4a897e; color:#def8f1; background:#16453f; }
+    .savi-footer { color:#b5cbc5; }
+    .savi-footer .footer-inner { align-items:flex-start; }
+    .footer-copy { display:grid; gap:8px; max-width:650px; }
+    .footer-copy p { margin:0; }
+    .footer-copy strong { color:var(--text); }
+    .savi-footer a { min-height:48px; display:inline-flex; align-items:center; color:#d5ebe5; }
+    .savi-footer a:hover { color:var(--accent); }
+    @media (hover:hover) { .gallery-phone:not(:disabled):hover { border-color:var(--accent); } }
+    @media (min-width:360px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (min-width:721px) {
+      .intro-actions { align-items:flex-start; flex-direction:row; flex-wrap:wrap; }
+      .features { padding:28px 0 80px; }
+      .section-intro { max-width:45rem; margin-bottom:32px; }
+      .cards { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+      .card { padding:22px; }
+      .gallery, .trust { padding-bottom:80px; }
+      .gallery-track { grid-auto-columns:calc((100% - 48px) / 4); gap:16px; }
+      .trust-panel { padding:40px; }
+      .trust-benefits { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .trust-icon { width:88px; height:88px; }
+      .trust-icon svg { width:48px; height:48px; }
+      .final-panel { padding:40px; }
+      .art { min-height:570px; }
+      .hero-phone { width:256px; }
+      .orb { width:90px; right:0; top:auto; bottom:3%; }
+      .gallery-arrow { display:grid; place-items:center; }
+    }
+    @media (max-width:720px) {
+      .intro h1 { max-width:none; }
+      .intro h1 span { display:inline; }
+      .hero { padding-bottom:12px; }
+      .art { min-height:510px; }
+      .gallery { padding:12px 0 36px; }
+      .features { padding:12px 0 40px; }
+      .trust { padding-bottom:44px; }
+      .final-cta { padding-bottom:48px; }
+      .gallery-track { touch-action:pan-x pan-y pinch-zoom; min-height:calc(min(520px, 100vw - 36px) * .7 * 19 / 9 + 80px); }
+      .gallery-controls { min-height:44px; }
+      .gallery-controls[hidden] { display:flex; visibility:hidden; }
+      .gallery-playback { min-height:44px; }
+      .gallery-indicators { width:100%; flex-wrap:nowrap; }
+      .gallery-indicator { flex:1 1 0; min-width:0; width:auto; }
+      .savi-footer .footer-inner { align-items:center; }
+    }
+    @media (prefers-reduced-motion:reduce) { .gallery-phone,.gallery-indicator::before { transition:none; } .gallery-phone:not(:disabled):active { transform:none; } }
+    @media (prefers-reduced-motion:reduce) { html,.gallery-track { scroll-behavior:auto; } *,*:before,*:after { animation:none !important; transition:none !important; } }
+  </style>
+  <link rel="stylesheet" href="../assets/savi-theme.css">
+  <script src="../assets/savi-theme.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="/"><img src="../assets/sm-labs-logo.svg" alt="SM Labs"></a>
+      <div class="nav-actions">
+        <a class="back desktop-nav" href="/">← Back to home</a>
+        <div class="language-switcher" hidden="">
+          <button class="language-toggle" type="button" aria-label="Language: English" aria-expanded="false" aria-controls="language-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3Z"></path></svg><span class="language-code">EN</span><svg class="language-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <div class="language-menu" id="language-menu" role="group" aria-label="Language" aria-hidden="true" inert=""><button type="button" data-language="es" aria-pressed="false"><span>Español</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-language="en" aria-pressed="true"><span>English</span><span class="language-check" aria-hidden="true">✓</span></button></div>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      </div>
+    </nav>
+    <nav id="mobile-navigation" class="mobile-menu" aria-label="Mobile menu" aria-hidden="true" inert="">
+      <div class="mobile-menu-inner">
+        <div class="wrap mobile-menu-links">
+          <a href="/" tabindex="-1">← Back to home</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <span class="tag">An app by SM Labs · Android</span>
+          <h1>Savi: <span>Status Saver</span></h1>
+          <h2 class="hero-title">Your favorite statuses, always with you.</h2>
+          <p class="lead">Save photos and videos from WhatsApp and WhatsApp Business statuses, organize them on your device and share them whenever you want.</p>
+          <div class="intro-actions">
+            <a class="cta cta--primary cta--hero cta--mobile-full" href="/savi/#funciones">Explore features <span aria-hidden="true">↓</span></a>
+            <span class="availability"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> Coming soon to Google Play</span>
+          </div>
+        </div>
+        <div class="art" role="img" aria-label="Savi preview: screenshot coming soon">
+          <div class="phone hero-phone" aria-hidden="true"><span class="phone-camera"></span><div class="phone-screen"><div class="phone-placeholder"><strong>Savi</strong><span>App screenshot coming soon</span></div><img alt="" hidden=""><img alt="" hidden=""></div></div>
+          <div class="orb">
+            <svg class="mascot" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#62d9cd" d="M51 39 C52 32 55 27 59 25 L62 28 C58 31 57 35 57 39 Z M64 25 A5 5 0 1 1 54 25 A5 5 0 1 1 64 25 Z"></path>
+              <path fill="#247d73" d="M37 37 H68 C77 37 82 43 82 52 V66 C82 75 76 80 67 80 H37 C28 80 23 75 23 66 V52 C23 43 28 37 37 37 Z"></path>
+              <path fill="#0a1111" d="M38 44 H67 C73 44 77 48 77 54 V65 C77 71 73 75 67 75 H38 C32 75 28 71 28 65 V54 C28 48 32 44 38 44 Z"></path>
+              <path class="eyes" fill="#b5f2ea" d="M41 52 C39.5 52 38.5 53 38.5 54.5 V60.5 C38.5 62 39.5 63 41 63 C42.5 63 43.5 62 43.5 60.5 V54.5 C43.5 53 42.5 52 41 52 Z M64 52 C62.5 52 61.5 53 61.5 54.5 V60.5 C61.5 62 62.5 63 64 63 C65.5 63 66.5 62 66.5 60.5 V54.5 C66.5 53 65.5 52 64 52 Z"></path>
+              <path fill="none" stroke="#b5f2ea" stroke-width="2.4" stroke-linecap="round" d="M48 66 Q52.5 71 57 66"></path>
+              <path fill="#62d9cd" d="M73 63 H81 C85 63 88 66 88 70 V79 C88 83 85 86 81 86 H73 C69 86 66 83 66 79 V70 C66 66 69 63 73 63 Z"></path>
+              <path fill="#003732" d="M75.5 67 H78.5 V73 H82 L77 78 L72 73 H75.5 Z M72 80 H82 V82 H72 Z"></path>
+            </svg>
+          </div>
+          <div class="bubble left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="9" cy="9" r="1.3"></circle><path d="m5 18 5-5 3 3 2-2 4 4"></path></svg></div>
+          <div class="bubble right"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle class="demo-ring" cx="16" cy="16" r="10" transform="rotate(-90 16 16)"></circle><path class="demo-arrow" d="M16 10v9m-3-3 3 3 3-3M12 22h8"></path><path class="demo-check" d="m12 16 3 3 5-6"></path></svg></div>
+          <div class="bubble small video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="m10 8 6 4-6 4z"></path></svg></div>
+          <div class="bubble small share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.4"></circle><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="19" r="2.4"></circle><path d="m8.1 10.8 7.8-4.6M8.1 13.2l7.8 4.6"></path></svg></div>
+          <div class="bubble small repost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"></path></svg></div>
+          <div class="bubble small favorite"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path class="favorite-heart" fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg></div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="capturas">
+      <div class="wrap">
+        <div class="section-intro"><h2>Explore Savi.</h2><p>A look at the app's screens in light and dark themes.</p></div>
+        <div class="gallery-track" aria-label="Savi app screenshots" tabindex="0">
+        </div>
+        <div class="gallery-controls" hidden="">
+          <button class="gallery-arrow gallery-previous" type="button" aria-label="Previous screenshot">←</button>
+          <div class="gallery-indicators" aria-label="Navigate screenshots"></div>
+          <button class="gallery-arrow gallery-next" type="button" aria-label="Next screenshot">→</button>
+        </div>
+        <p class="gallery-hint">Swipe to explore. Screenshots are coming soon.</p>
+        <div class="gallery-playback"><button class="gallery-pause" type="button" hidden="">Pause slideshow</button></div>
+        <noscript><p class="gallery-hint">Activa JavaScript para explorar las pantallas previstas.</p></noscript>
+      </div>
+    </section>
+    <section class="features" id="funciones">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>More than saving statuses.</h2>
+          <p>Find, organize and share what you want to keep.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 19h14"></path></svg></div><h3>Photos and videos</h3><p>Save available statuses to your device.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><path d="m14 17 2 2 4-5"></path></svg></div><h3>Multiple selection</h3><p>Select multiple files to save or share.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10z"></path></svg></div><h3>Favorites</h3><p>Mark saved files as favorites to find them later.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v11H3z"></path><path d="M3 6v13"></path></svg></div><h3>Your gallery</h3><p>View your saved photos and play your videos.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.4"></circle><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="19" r="2.4"></circle><path d="m8.1 10.8 7.8-4.6M8.1 13.2l7.8 4.6"></path></svg></div><h3>Share</h3><p>Share or repost files when you have permission.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-5a5 5 0 0 1 5-5h2m-3-3 3 3-3 3M20 6v5a5 5 0 0 1-5 5h-2m3 3-3-3 3-3"></path></svg></div><h3>WhatsApp and Business</h3><p>Access statuses from WhatsApp and WhatsApp Business.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></div><h3>Your way</h3><p>Choose light, dark or system theme.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0M4 4l16 16"></path></svg></div><h3>No sign-up</h3><p>Use Savi without creating an account.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="trust">
+      <div class="wrap"><div class="trust-panel">
+        <div class="trust-heading">
+          <div class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.7v5.5c0 4.7 3 8.2 7.5 10.3 4.5-2.1 7.5-5.6 7.5-10.3V5.7L12 2.5Z"></path><rect x="9" y="10" width="6" height="5" rx="1"></rect><path d="M10.5 10V8.8a1.5 1.5 0 0 1 3 0V10"></path></svg></div>
+          <h2>Your memories. Under your control.</h2>
+        </div>
+        <div class="trust-benefits">
+          <div class="trust-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M10 18.5h4"></path></svg><span>On your device</span></div>
+          <div class="trust-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0M4 4l16 16"></path></svg><span>No accounts</span></div>
+          <div class="trust-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 11a3.5 3.5 0 0 1 0 7H7Z"></path><path d="M4 4l16 16"></path></svg><span>No file uploads</span></div>
+        </div>
+        <p class="trust-details">Photos and videos you save with Savi stay on your device. Advertising and consent services may process technical data according to their policies and your privacy choices.</p>
+        <div class="trust-links"><a href="/savi/privacy/">Privacy policy</a><a href="/savi/terms/">Terms of use</a><a href="/savi/support/">Support</a></div>
+      </div></div>
+    </section>
+    <section class="final-cta">
+      <div class="wrap"><div class="final-panel">
+        <div class="final-mascot" aria-hidden="true"><svg class="mascot" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#62d9cd" d="M51 39 C52 32 55 27 59 25 L62 28 C58 31 57 35 57 39 Z M64 25 A5 5 0 1 1 54 25 A5 5 0 1 1 64 25 Z"></path>
+          <path fill="#247d73" d="M37 37 H68 C77 37 82 43 82 52 V66 C82 75 76 80 67 80 H37 C28 80 23 75 23 66 V52 C23 43 28 37 37 37 Z"></path>
+          <path fill="#0a1111" d="M38 44 H67 C73 44 77 48 77 54 V65 C77 71 73 75 67 75 H38 C32 75 28 71 28 65 V54 C28 48 32 44 38 44 Z"></path>
+          <path class="eyes" fill="#b5f2ea" d="M41 52 C39.5 52 38.5 53 38.5 54.5 V60.5 C38.5 62 39.5 63 41 63 C42.5 63 43.5 62 43.5 60.5 V54.5 C43.5 53 42.5 52 41 52 Z M64 52 C62.5 52 61.5 53 61.5 54.5 V60.5 C61.5 62 62.5 63 64 63 C65.5 63 66.5 62 66.5 60.5 V54.5 C66.5 53 65.5 52 64 52 Z"></path>
+          <path fill="none" stroke="#b5f2ea" stroke-width="2.4" stroke-linecap="round" d="M48 66 Q52.5 71 57 66"></path>
+          <path fill="#62d9cd" d="M73 63 H81 C85 63 88 66 88 70 V79 C88 83 85 86 81 86 H73 C69 86 66 83 66 79 V70 C66 66 69 63 73 63 Z"></path>
+          <path fill="#003732" d="M75.5 67 H78.5 V73 H82 L77 78 L72 73 H75.5 Z M72 80 H82 V82 H72 Z"></path>
+        </svg></div>
+        <h2>Save what you want to see again.</h2><p>Your favorite statuses deserve to last longer than 24 hours.</p><span class="availability"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> Coming soon to Google Play</span>
+      </div></div>
+    </section>
+  </main>
+  <dialog class="gallery-dialog" aria-label="Enlarged screenshot">
+    <div class="gallery-dialog-inner">
+      <button class="gallery-close" type="button" aria-label="Close screenshot"><span aria-hidden="true">×</span></button>
+      <img alt="">
+      <button class="gallery-dialog-arrow gallery-dialog-previous" type="button" aria-label="Previous screenshot">←</button>
+      <button class="gallery-dialog-arrow gallery-dialog-next" type="button" aria-label="Next screenshot">→</button>
+      <p class="gallery-dialog-caption"></p>
+    </div>
+  </dialog>
+  <script src="screenshots.js" defer=""></script>
+  <footer class="savi-footer"><div class="wrap footer-inner"><div class="footer-copy"><p><strong>Savi: Status Saver</strong> · An app by SM Labs.</p><p>Savi is an independent app and is not affiliated with WhatsApp or WhatsApp Business.</p></div><a href="/">Back to SM Labs ↑</a></div></footer>
+
+
+
+
+
+</body></html>

@@ -1,0 +1,161 @@
+/* Shared layout for every SM Labs page. Product colors remain page-specific. */
+html { overflow-y: scroll; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+header { position: relative; z-index: 10; border-bottom: 1px solid var(--line); }
+.nav { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.brand img { display: block; width: 168px; height: auto; }
+footer { border-top: 1px solid var(--line); padding: 28px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.footer-inner .brand img { width: 145px; }
+.menu-toggle, .mobile-menu { display: none; }
+.nav-actions { display:flex; align-items:center; justify-content:flex-end; gap:24px; margin-left:auto; }
+.language-switcher { position:relative; flex:none; }
+.language-switcher[hidden] { display:none; }
+.language-toggle { display:flex; align-items:center; justify-content:center; gap:7px; height:48px; min-width:83px; padding:0 10px; border:1px solid var(--line); border-radius:14px; background:transparent; color:var(--text); font:inherit; font-size:.82rem; font-weight:700; cursor:pointer; transition:background .18s ease,border-color .18s ease; }
+.language-toggle svg { width:18px; height:18px; flex:none; }
+.language-toggle .language-chevron { width:13px; height:13px; transition:transform .2s ease; }
+.language-toggle[aria-expanded="true"] { border-color:var(--accent); background:var(--line); }
+.language-toggle[aria-expanded="true"] .language-chevron { transform:rotate(180deg); }
+.language-menu { position:absolute; z-index:20; top:calc(100% + 8px); right:0; min-width:160px; padding:6px; border:1px solid var(--line); border-radius:16px; background:var(--bg); box-shadow:0 14px 36px #0006; opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s; }
+.language-menu.is-open { opacity:1; visibility:visible; transform:translateY(0); transition:opacity .18s ease,transform .18s ease,visibility 0s; }
+.language-menu button { width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 11px; border:0; border-radius:10px; background:transparent; color:var(--text); font:inherit; font-size:.9rem; text-align:left; cursor:pointer; }
+.language-menu button[aria-pressed="true"] { color:var(--accent); font-weight:700; }
+.language-check { visibility:hidden; font-weight:800; }
+.language-menu button[aria-pressed="true"] .language-check { visibility:visible; }
+.language-toggle:focus-visible, .language-menu button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.language-toggle:active, .language-menu button:active { background:var(--line); }
+@media (hover:hover) { .language-toggle:hover, .language-menu button:hover { background:var(--line); } }
+
+/* Primary actions share one shape and interaction model across products.
+   A product can override the --cta-* colors on its own container. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.cta--primary {
+  background: var(--cta-primary-bg, #2563EB);
+  color: var(--cta-primary-text, #F5F5F5);
+}
+.cta--secondary {
+  background: transparent;
+  border-color: var(--cta-secondary-border, currentColor);
+  color: var(--cta-secondary-text, var(--text));
+}
+.cta--hero { min-height: 56px; padding-inline: 24px; }
+.cta--compact { min-height: 48px; padding-inline: 20px; }
+.cta:focus-visible { outline: 3px solid var(--cta-focus, var(--accent)); outline-offset: 4px; }
+.cta:not(:disabled):not([aria-disabled="true"]):active { transform: scale(.98); }
+.cta:disabled, .cta[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+@media (hover: hover) {
+  .cta--primary:not(:disabled):not([aria-disabled="true"]):hover {
+    background: var(--cta-primary-hover, #1d4ed8);
+    color: var(--cta-primary-text, #F5F5F5);
+    transform: translateY(-2px);
+  }
+  .cta--secondary:not(:disabled):not([aria-disabled="true"]):hover {
+    background: var(--cta-secondary-hover, rgba(245,245,245,.08));
+  }
+}
+@media (max-width: 720px) {
+  .wrap { width: min(520px, calc(100% - 36px)); }
+  .nav { min-height: 68px; gap: 12px; }
+  .nav-actions { gap:8px; }
+  .nav .brand, .nav a:not(.brand) { min-height: 48px; display: inline-flex; align-items: center; }
+  .nav a:not(.brand) { min-width: 48px; justify-content: center; }
+  footer { padding: 24px 0; }
+  .footer-inner { align-items: center; flex-direction: column; gap: 8px; text-align: center; }
+  .footer-inner a { min-height: 48px; display: inline-flex; align-items: center; }
+  .nav a, .footer-inner a { transition: opacity .16s ease; }
+  .nav a:active, .footer-inner a:active { opacity: .72; }
+  .cta--mobile-full { display: flex; width: 100%; min-height: 56px; }
+  .nav-enhanced .nav .desktop-nav { display: none; }
+  .nav-enhanced .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: background .2s ease, transform .16s ease, border-color .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .menu-toggle:active { transform: scale(.95); background: var(--line); }
+  .menu-icon { position: relative; display: block; width: 21px; height: 20px; }
+  .menu-icon span {
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 21px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .24s ease, opacity .18s ease;
+  }
+  .menu-icon span:first-child { transform: translateY(-6px); }
+  .menu-icon span:last-child { transform: translateY(6px); }
+  .menu-toggle[aria-expanded="true"] .menu-icon span:first-child { transform: rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] .menu-icon span:last-child { transform: rotate(-45deg); }
+  .nav-enhanced .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-rows: 0fr;
+    background: var(--bg);
+    visibility: hidden;
+    transition: grid-template-rows .24s ease, visibility 0s linear .24s;
+  }
+  .nav-enhanced .mobile-menu.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .24s ease, visibility 0s;
+  }
+  .mobile-menu-inner { overflow: hidden; min-height: 0; }
+  .mobile-menu-links { display: grid; gap: 4px; padding-block: 10px 14px; }
+  .mobile-menu-links a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 14px;
+    border-radius: 12px;
+    color: var(--text);
+    font-size: .95rem;
+    font-weight: 600;
+    transition: background .16s ease, transform .16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-menu-links a:active { background: var(--line); transform: scale(.99); }
+  .mobile-menu-links a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+}
+@media (max-width: 400px) {
+  .nav { gap: 8px; }
+  .nav .brand img { width: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle, .menu-icon span, .mobile-menu, .mobile-menu-links a, .cta, .language-toggle, .language-chevron, .language-menu { transition: none !important; }
+  .cta:not(:disabled):not([aria-disabled="true"]):active, .cta--primary:not(:disabled):not([aria-disabled="true"]):hover { transform: none; }
+}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es"><head><base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="SM Labs es un estudio independiente que desarrolla software y productos digitales, con atención al diseño, el rendimiento y la experiencia de usuario.">
+  <title>SM Labs — Estudio independiente de software</title>
+  <link rel="canonical" href="https://smlabsapps.github.io/es/">
+  <link rel="alternate" hreflang="es" href="https://smlabsapps.github.io/es/">
+  <link rel="alternate" hreflang="en" href="https://smlabsapps.github.io/">
+  <link rel="alternate" hreflang="x-default" href="https://smlabsapps.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SM Labs">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://smlabsapps.github.io/es/">
+  <meta property="og:title" content="SM Labs — Estudio independiente de software">
+  <meta property="og:description" content="SM Labs es un estudio independiente que desarrolla software y productos digitales, con atención al diseño, el rendimiento y la experiencia de usuario.">
+  <meta property="og:image" content="https://smlabsapps.github.io/assets/sm-labs-share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Icono de SM Labs.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SM Labs — Estudio independiente de software">
+  <meta name="twitter:description" content="SM Labs es un estudio independiente que desarrolla software y productos digitales, con atención al diseño, el rendimiento y la experiencia de usuario.">
+  <meta name="twitter:image" content="https://smlabsapps.github.io/assets/sm-labs-share.png">
+  <meta name="twitter:image:alt" content="Icono de SM Labs.">
+  <link rel="stylesheet" href="assets/layout.css">
+  <script src="assets/navigation.js" defer=""></script>
+  <script src="assets/i18n.js" defer=""></script>
+  <style>
+    :root { color-scheme: dark; --bg:#111111; --panel:#102323; --text:#f5f5f5; --muted:#bdbdbd; --accent:#2563eb; --line:rgba(245,245,245,.14); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+    .nav-links { display:flex; align-items:center; gap:24px; }
+    .nav-link { font-size:.9rem; color:#d3d3d3; }
+    .nav-link:hover { color:var(--text); text-decoration:underline; text-underline-offset:4px; }
+    .hero { position:relative; overflow:hidden; padding:clamp(68px,10vw,126px) 0 84px; }
+    .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
+    .hero-grid > div:first-child { animation:appear .7s both; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#f5f5f5; font-size:.76rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+    .eyebrow:before { content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(2.8rem,5.9vw,5.4rem); line-height:1.04; letter-spacing:-.065em; margin:22px 0; max-width:670px; }
+    h1 span { color:var(--accent); }
+    .lead { color:var(--muted); font-size:clamp(1rem,1.7vw,1.18rem); max-width:490px; margin-bottom:32px; }
+    .hero-art { position:relative; min-height:400px; display:grid; place-items:center; animation:appear .8s .12s both; }
+    .hero-composition { position:relative; width:min(400px,90%); aspect-ratio:1; transform:translate(var(--pointer-x,0px),var(--pointer-y,0px)); transition:transform .45s ease-out; }
+    .geo { position:absolute; animation:geo-drift 8s ease-in-out infinite; }
+    .geo-white { width:37%; height:37%; left:12%; top:19%; background:#F5F5F5; border-radius:48% 12% 48% 12%; transform:rotate(-12deg); --rotation:-12deg; }
+    .geo-blue { width:40%; height:40%; right:9%; top:33%; background:#2563EB; border-radius:12% 48% 12% 48%; transform:rotate(14deg); --rotation:14deg; }
+    .geo-outline { width:27%; height:27%; left:21%; bottom:10%; border:2px solid #F5F5F5; border-radius:14% 50% 14% 50%; transform:rotate(16deg); --rotation:16deg; }
+    .geo-triangle { width:19%; height:19%; right:17%; top:12%; transform:rotate(-16deg); --rotation:-16deg; }
+    .geo-triangle svg { display:block; width:100%; height:100%; }
+    .float-card { position:absolute; display:grid; place-items:center; width:74px; height:74px; border:1px solid #2d5550; border-radius:23px; background:#163a36; color:#96e8dc; box-shadow:0 14px 36px #0004; }
+    .float-card svg { width:32px; height:32px; }
+    .float-card.one { top:45px; left:4%; transform:rotate(-12deg); animation:card-float-one 6s ease-in-out infinite; }
+    .float-card.two { right:3%; bottom:53px; transform:rotate(10deg); animation:card-float-two 6.5s ease-in-out infinite; }
+    .float-card.small { width:54px; height:54px; border-radius:18px; }
+    .float-card.small svg { width:25px; height:25px; }
+    .float-card.video { top:42px; right:5%; transform:rotate(9deg); animation:card-float-two 7s ease-in-out infinite; }
+    .float-card.share { left:6%; bottom:48px; transform:rotate(-12deg); animation:card-float-one 7.5s ease-in-out infinite; }
+    .float-card.repost { bottom:5px; left:46%; transform:rotate(10deg); animation:card-float-two 8s ease-in-out infinite; }
+    .section { padding:42px 0 100px; }
+    .about { padding:25px 0 60px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:36px; padding:42px; background:#1b1b1b; border:1px solid var(--line); border-radius:28px; align-items:center; }
+    .about h2 { margin:12px 0 0; font-size:clamp(1.8rem,3vw,2.5rem); letter-spacing:-.045em; line-height:1.13; }
+    .about p { margin:0; color:var(--muted); }
+    .about-copy { display:grid; gap:14px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:25px; }
+    .section-head h2 { font-size:clamp(1.9rem,3.5vw,2.8rem); letter-spacing:-.05em; line-height:1.1; margin:12px 0 0; }
+    .section-head p { max-width:340px; color:var(--muted); margin:0; font-size:.96rem; }
+    .product-list { display:grid; gap:24px; }
+    .app-card { --cta-primary-bg:#62d9cd; --cta-primary-text:#063633; --cta-primary-hover:#85e9de; --cta-focus:#62d9cd; display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:32px; overflow:hidden; background:var(--panel); transition:border-color .25s,box-shadow .25s; }
+    .app-card:hover { border-color:rgba(98,217,205,.35); box-shadow:0 20px 55px rgba(0,0,0,.15); }
+    .app-info { padding:clamp(28px,5vw,54px); }
+    .badge { display:inline-block; background:#1a4741; color:#a9f0e3; border:1px solid #2e625a; padding:5px 11px; border-radius:99px; font-size:.73rem; font-weight:700; }
+    .app-info h3 { margin:22px 0 6px; font-size:clamp(2.1rem,4vw,3.4rem); letter-spacing:-.055em; line-height:1.1; }
+    .app-info .subtitle { color:#80d9cb; font-weight:650; margin-bottom:20px; }
+    .app-info p { color:#a4bab4; max-width:440px; }
+    .features { display:flex; flex-wrap:wrap; gap:9px; margin:26px 0 30px; }
+    .features span { padding:7px 12px; border:1px solid var(--line); background:#132c2a; border-radius:99px; color:#c2d8d2; font-size:.8rem; }
+    .soon { display:inline-flex; align-items:center; gap:9px; color:#c1d8d2; font-size:.9rem; font-weight:650; }
+    .soon svg { width:19px; height:19px; color:#62d9cd; }
+    .app-links { display:flex; flex-wrap:wrap; align-items:center; gap:20px; }
+    .app-art { background:radial-gradient(circle at center,#206f63 0,#124a43 44%,#10302c 90%); min-height:360px; display:grid; place-items:center; position:relative; overflow:hidden; }
+    .app-art:before,.app-art:after { content:""; position:absolute; width:270px; height:270px; border:1px solid #70d8c52b; border-radius:50%; }
+    .app-art:after { width:350px; height:350px; }
+    .app-icon { position:relative; z-index:1; width:170px; height:170px; display:grid; place-items:center; border-radius:46px; background:#0b1b1a; border:1px solid #79c6b529; box-shadow:0 22px 55px #0005; transform:rotate(-5deg); animation:app-float 7s ease-in-out infinite; }
+    .app-icon svg { width:145px; }
+    .app-note { position:absolute; bottom:24px; right:25px; color:#b3e4d9; font-size:.75rem; letter-spacing:.05em; }
+    .footer-inner { color:#a8a8a8; font-size:.83rem; }
+    .savi-eyes { transform-box:fill-box; transform-origin:center; animation:savi-blink 6s ease-in-out infinite; }
+    .demo-ring { opacity:0; stroke-dasharray:63; stroke-dashoffset:63; animation:demo-ring 8s ease-in-out infinite; }
+    .demo-arrow { animation:demo-arrow 8s ease-in-out infinite; }
+    .demo-check { opacity:0; transform-box:fill-box; transform-origin:center; animation:demo-check 8s ease-in-out infinite; }
+    @keyframes appear { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes geo-drift { 0%,100% { transform:translateY(0) rotate(var(--rotation)); } 50% { transform:translateY(-6px) rotate(var(--rotation)); } }
+    @keyframes card-float-one { 0%,100% { transform:translateY(0) rotate(-12deg); } 50% { transform:translateY(-8px) rotate(-9deg); } }
+    @keyframes card-float-two { 0%,100% { transform:translateY(0) rotate(10deg); } 50% { transform:translateY(-7px) rotate(7deg); } }
+    @keyframes app-float { 0%,100% { transform:translateY(0) rotate(-5deg); } 50% { transform:translateY(-6px) rotate(-3deg); } }
+    @keyframes savi-blink { 0%, 72%, 76%, 100% { transform:scaleY(1); } 74% { transform:scaleY(.12); } }
+    @keyframes demo-ring { 0%, 8% { opacity:0; stroke-dashoffset:63; } 12% { opacity:.8; } 48%, 62% { opacity:.8; stroke-dashoffset:0; } 70%, 100% { opacity:0; stroke-dashoffset:0; } }
+    @keyframes demo-arrow { 0%, 38% { opacity:1; transform:translateY(0); } 50%, 82% { opacity:0; transform:translateY(2px); } 90%, 100% { opacity:1; transform:translateY(0); } }
+    @keyframes demo-check { 0%, 42% { opacity:0; transform:scale(.75); } 55%, 78% { opacity:1; transform:scale(1); } 86%, 100% { opacity:0; transform:scale(.75); } }
+    @media (max-width:720px) {
+      .hero { padding:38px 0 20px; }
+      .hero-grid { grid-template-columns:1fr; gap:10px; }
+      .hero-grid > div:first-child { text-align:center; }
+      .hero .eyebrow:before { display:none; }
+      .hero h1 { max-width:100%; margin:18px auto; font-size:clamp(2.2rem,9.1vw,3.4rem); line-height:1.08; text-wrap:balance; }
+      .hero h1 > span { display:block; }
+      .hero h1 .keep-together { white-space:nowrap; }
+      .hero .lead { margin:0 auto 24px; max-width:35rem; text-wrap:pretty; }
+      .hero-art { min-height:190px; }
+      .nav-links { gap:10px; }
+      .nav-link { font-size:.8rem; }
+      .about { padding:8px 0 28px; }
+      .about-grid { grid-template-columns:1fr; gap:18px; padding:24px; }
+      .about-grid > div:first-child { text-align:center; }
+      .about h2 { font-size:clamp(1.65rem,7vw,2rem); text-wrap:balance; }
+      .hero-composition { width:min(205px,72%); }
+      .float-card { width:56px; height:56px; border-radius:18px; }
+      .float-card.one { top:28px; left:5%; }
+      .float-card.two { bottom:25px; right:5%; }
+      .float-card.video { top:25px; right:6%; }
+      .float-card.share { left:5%; bottom:23px; }
+      .float-card.repost { bottom:0; left:44%; }
+      .section { padding:24px 0 56px; }
+      .section-head { display:block; text-align:center; margin-bottom:20px; }
+      .section-head h2 { font-size:clamp(1.75rem,7vw,2.25rem); text-wrap:balance; }
+      .section-head p { margin:12px auto 0; }
+      .app-card { grid-template-columns:1fr; border-radius:26px; }
+      .app-art { min-height:220px; order:-1; }
+      .app-icon { width:125px; height:125px; border-radius:34px; }
+      .app-icon svg { width:108px; }
+      .app-info { padding:26px 24px 28px; }
+      .app-info .badge, .app-info .features { display:none; }
+      .app-info h3, .app-info .subtitle { display:block; width:fit-content; margin-left:auto; margin-right:auto; text-align:center; }
+      .app-info h3 { margin-top:0; }
+      .app-info .subtitle { margin-bottom:16px; }
+      .app-info p:not(.subtitle) { margin-left:auto; margin-right:auto; text-align:center; }
+      .app-links { flex-direction:column; align-items:stretch; gap:16px; margin-top:24px; }
+      .soon { justify-content:center; text-align:center; }
+      .app-note { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="savi" viewBox="0 0 108 108">
+      <path fill="#62d9cd" d="M51 39 C52 32 55 27 59 25 L62 28 C58 31 57 35 57 39 Z"></path>
+      <path fill="#62d9cd" d="M64 25 A5 5 0 1 1 54 25 A5 5 0 1 1 64 25 Z"></path>
+      <path fill="#247d73" d="M37 37 H68 C77 37 82 43 82 52 V66 C82 75 76 80 67 80 H37 C28 80 23 75 23 66 V52 C23 43 28 37 37 37 Z"></path>
+      <path fill="#0a1111" d="M38 44 H67 C73 44 77 48 77 54 V65 C77 71 73 75 67 75 H38 C32 75 28 71 28 65 V54 C28 48 32 44 38 44 Z"></path>
+      <path class="savi-eyes" fill="#b5f2ea" d="M41 52 C39.5 52 38.5 53 38.5 54.5 V60.5 C38.5 62 39.5 63 41 63 C42.5 63 43.5 62 43.5 60.5 V54.5 C43.5 53 42.5 52 41 52 Z M64 52 C62.5 52 61.5 53 61.5 54.5 V60.5 C61.5 62 62.5 63 64 63 C65.5 63 66.5 62 66.5 60.5 V54.5 C66.5 53 65.5 52 64 52 Z"></path>
+      <path fill="none" stroke="#b5f2ea" stroke-width="2.4" stroke-linecap="round" d="M48 66 Q52.5 71 57 66"></path>
+      <path fill="#62d9cd" d="M73 63 H81 C85 63 88 66 88 70 V79 C88 83 85 86 81 86 H73 C69 86 66 83 66 79 V70 C66 66 69 63 73 63 Z"></path>
+      <path fill="#003732" d="M75.5 67 H78.5 V73 H82 L77 78 L72 73 H75.5 Z M72 80 H82 V82 H72 Z"></path>
+    </symbol>
+  </svg>
+  <header>
+    <nav class="wrap nav" aria-label="Navegación principal">
+      <a class="brand" href="/es/#inicio"><img src="assets/sm-labs-logo.svg" alt="SM Labs"></a>
+      <div class="nav-actions">
+        <div class="nav-links desktop-nav"><a class="nav-link" href="/es/#nosotros">Nosotros</a><a class="nav-link" href="/es/#apps">Nuestras apps <span aria-hidden="true">↗</span></a></div>
+        <div class="language-switcher" hidden="">
+          <button class="language-toggle" type="button" aria-label="Idioma" aria-expanded="false" aria-controls="language-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3Z"></path></svg><span class="language-code">ES</span><svg class="language-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <div class="language-menu" id="language-menu" role="group" aria-label="Idioma" aria-hidden="true" inert=""><button type="button" data-language="es" aria-pressed="true"><span>Español</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-language="en" aria-pressed="false"><span>English</span><span class="language-check" aria-hidden="true">✓</span></button></div>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      </div>
+    </nav>
+    <nav id="mobile-navigation" class="mobile-menu" aria-label="Menú móvil" aria-hidden="true" inert="">
+      <div class="mobile-menu-inner">
+        <div class="wrap mobile-menu-links">
+          <a href="/es/#nosotros">Nosotros</a>
+          <a href="/es/#apps">Nuestras apps</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Estudio independiente de software</span>
+          <h1>Creamos lo que <span><span class="keep-together">nos gustaría</span> usar.</span></h1>
+          <p class="lead">Diseñamos y desarrollamos productos digitales que resuelven necesidades concretas, cuidando cómo se ven, cómo funcionan y cómo se sienten al usarlos.</p>
+          <a class="cta cta--primary cta--hero cta--mobile-full" href="/es/#apps">Explora nuestras apps <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-composition">
+            <span class="geo geo-white"></span>
+            <span class="geo geo-blue"></span>
+            <span class="geo geo-outline"></span>
+            <span class="geo geo-triangle"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path fill="#2563EB" d="M13 23 C13 11 26 4 37 11 L88 41 C98 47 98 53 88 59 L37 89 C26 96 13 89 13 77 Z"></path></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="about" id="nosotros">
+      <div class="wrap about-grid">
+        <div><span class="eyebrow">Sobre SM Labs</span><h2>Un estudio independiente. Atención al detalle.</h2></div>
+        <div class="about-copy">
+          <p>Nos importan las decisiones que se notan y las que no: una navegación clara, un rendimiento cuidado y detalles que hacen agradable el uso diario.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="apps">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Nuestros productos</span><h2>Software para necesidades reales.</h2></div>
+          <p>Conoce lo que estamos construyendo.</p>
+        </div>
+        <div class="product-list">
+        <article class="app-card">
+          <div class="app-info">
+            <span class="badge">Nuestra primera app</span>
+            <h3>Savi</h3>
+            <p class="subtitle">Status Saver</p>
+            <p>Guarda fotos y videos de estados de WhatsApp y WhatsApp Business, y vuelve a encontrarlos en tu dispositivo cuando quieras.</p>
+            <div class="features"><span>Fotos y videos</span><span>Guardados</span><span>Para Android</span></div>
+            <div class="app-links"><a class="cta cta--primary cta--compact cta--mobile-full" href="/es/savi/">Conoce Savi <span aria-hidden="true">↗</span></a><div class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> Próximamente en Google Play</div></div>
+          </div>
+          <a class="app-art" href="/es/savi/" aria-label="Conocer más sobre Savi: Status Saver">
+            <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 108 108"><use href="#savi"></use></svg></div>
+            <div class="float-card one" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="9" cy="9" r="1.3"></circle><path d="m5 18 5-5 3 3 2-2 4 4"></path></svg></div>
+            <div class="float-card two" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle class="demo-ring" cx="16" cy="16" r="10" transform="rotate(-90 16 16)"></circle><path class="demo-arrow" d="M16 10v9m-3-3 3 3 3-3M12 22h8"></path><path class="demo-check" d="m12 16 3 3 5-6"></path></svg></div>
+            <div class="float-card small video" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="m10 8 6 4-6 4z"></path></svg></div>
+            <div class="float-card small share" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.4"></circle><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="19" r="2.4"></circle><path d="m8.1 10.8 7.8-4.6M8.1 13.2l7.8 4.6"></path></svg></div>
+            <div class="float-card small repost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"></path></svg></div>
+            <span class="app-note" aria-hidden="true">SAVI · STATUS SAVER</span>
+          </a>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><a class="brand" href="/es/#inicio"><img src="assets/sm-labs-logo.svg" alt="SM Labs"></a><span>Estudio independiente de software y productos digitales.</span></div>
+  </footer>
+  <script>
+    (() => {
+      const area = document.querySelector(".hero-art");
+      const composition = document.querySelector(".hero-composition");
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      let frame = 0;
+      const reset = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        composition.style.removeProperty("--pointer-x");
+        composition.style.removeProperty("--pointer-y");
+      };
+      area.addEventListener("pointermove", event => {
+        if (motion.matches || !pointer.matches) return;
+        const rect = area.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - .5) * 12;
+        const y = ((event.clientY - rect.top) / rect.height - .5) * 12;
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          composition.style.setProperty("--pointer-x", `${x}px`);
+          composition.style.setProperty("--pointer-y", `${y}px`);
+          frame = 0;
+        });
+      });
+      area.addEventListener("pointerleave", reset);
+      motion.addEventListener("change", reset);
+    })();
+  </script>
+
+
+
+
+</body></html>
