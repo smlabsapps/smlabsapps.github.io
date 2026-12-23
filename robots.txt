@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smlabsapps.github.io/sitemap.xml

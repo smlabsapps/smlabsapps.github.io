@@ -1,0 +1,32 @@
+/* Savi pages only: the Material 3 colors of the app (ui/theme/Theme.kt). SM Labs retains its own palette. */
+:root {
+  color-scheme:dark;
+  --bg:#0d1515; --container:#182323; --container-high:#202c2b; --container-highest:#2a3836; --text:#e8efed; --muted:#a7b4b1; --outline:#3c504c;
+  --accent:#62d9cd; --on-accent:#003732; --tonal:#254b47; --on-tonal:#c0ede5; --hero:#00504a; --on-hero:#b5f2ea;
+  --cta-primary-bg:var(--accent); --cta-primary-text:var(--on-accent); --cta-focus:var(--accent);
+}
+:root[data-savi-theme="light"] {
+  color-scheme:light;
+  --bg:#f8fafa; --container:#f0f5f3; --container-high:#e9efed; --container-highest:#dbe5e1; --text:#151d1c; --muted:#566462; --outline:#c4cfcc;
+  --accent:#007d76; --on-accent:#fff; --tonal:#cfeae5; --on-tonal:#004f4a; --hero:#cfeae5; --on-hero:#004f4a;
+  --savi-float:#007d76; --savi-shade:.1;
+}
+.savi-theme-toggle {
+  position:relative; display:grid; place-items:center; flex:none; width:48px; height:48px;
+  padding:0; border:0; border-radius:24px;
+  background:var(--container-high); color:var(--text); font:inherit; font-size:1.4rem; cursor:pointer;
+}
+.savi-theme-toggle::before { content:""; position:absolute; inset:0; border-radius:inherit; background:currentColor; opacity:0; transition:opacity .15s ease; }
+@media (hover:hover) { .savi-theme-toggle:hover::before { opacity:.08; } }
+.savi-theme-toggle:active::before { opacity:.14; }
+.savi-theme-toggle:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.savi-theme-gallery {
+  display:inline-flex; justify-content:center; gap:9px; width:auto; min-height:48px;
+  padding:0 20px; margin-top:18px; background:var(--tonal); color:var(--on-tonal); font-size:.9rem; font-weight:600;
+}
+.savi-theme-icon { display:grid; }
+.savi-theme-icon svg { width:22px; height:22px; }
+@media (max-width:400px) {
+  .nav-actions { gap:6px; }
+  .nav-actions .savi-theme-toggle { width:44px; height:44px; }
+}
